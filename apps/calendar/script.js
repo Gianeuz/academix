@@ -57,10 +57,12 @@ const months = [
 
 const eventsArr = [];
 getEvents();
-console.log(eventsArr);
+
+const escapeHtml = (str) =>
+  String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
 //function to add days in days with class day and prev-date next-date on previous month and next month days and active on today
-function initCalendar() {
+function initCalendar(selectDay) {
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
   const prevLastDay = new Date(year, month, 0);
@@ -68,6 +70,12 @@ function initCalendar() {
   const lastDate = lastDay.getDate();
   const day = firstDay.getDay();
   const nextDays = 7 - lastDay.getDay() - 1;
+  const now = new Date();
+  const isCurrentMonth = year === now.getFullYear() && month === now.getMonth();
+
+  // Always keep a valid selected day so "Add Event" has a target.
+  activeDay = selectDay || (isCurrentMonth ? now.getDate() : 1);
+  activeDay = Math.min(activeDay, lastDate);
 
   date.innerHTML = months[month] + " " + year;
 
@@ -79,66 +87,46 @@ function initCalendar() {
 
   for (let i = 1; i <= lastDate; i++) {
     //check if event is present on that day
-    let event = false;
-    eventsArr.forEach((eventObj) => {
-      if (
-        eventObj.day === i &&
-        eventObj.month === month + 1 &&
-        eventObj.year === year
-      ) {
-        event = true;
-      }
-    });
-    if (
-      i === new Date().getDate() &&
-      year === new Date().getFullYear() &&
-      month === new Date().getMonth()
-    ) {
-      activeDay = i;
-      getActiveDay(i);
-      updateEvents(i);
-      if (event) {
-        days += `<div class="day today active event">${i}</div>`;
-      } else {
-        days += `<div class="day today active">${i}</div>`;
-      }
-    } else {
-      if (event) {
-        days += `<div class="day event">${i}</div>`;
-      } else {
-        days += `<div class="day ">${i}</div>`;
-      }
-    }
+    const hasEvent = eventsArr.some(
+      (eventObj) => eventObj.day === i && eventObj.month === month + 1 && eventObj.year === year
+    );
+    const classes = ["day"];
+    if (isCurrentMonth && i === now.getDate()) classes.push("today");
+    if (i === activeDay) classes.push("active");
+    if (hasEvent) classes.push("event");
+    days += `<div class="${classes.join(" ")}">${i}</div>`;
   }
 
   for (let j = 1; j <= nextDays; j++) {
     days += `<div class="day next-date">${j}</div>`;
   }
   daysContainer.innerHTML = days;
+  getActiveDay(activeDay);
+  updateEvents(activeDay);
   addListner();
 }
 
 //function to add month and year on prev and next button
-function prevMonth() {
+function prevMonth(selectDay) {
   month--;
   if (month < 0) {
     month = 11;
     year--;
   }
-  initCalendar();
+  initCalendar(selectDay);
 }
 
-function nextMonth() {
+function nextMonth(selectDay) {
   month++;
   if (month > 11) {
     month = 0;
     year++;
   }
-  initCalendar();
+  initCalendar(selectDay);
 }
 
-prev.addEventListener("click", prevMonth);
-next.addEventListener("click", nextMonth);
+prev.addEventListener("click", () => prevMonth());
+next.addEventListener("click", () => nextMonth());
 
 initCalendar();
 
@@ -147,46 +135,21 @@ function addListner() {
   const days = document.querySelectorAll(".day");
   days.forEach((day) => {
     day.addEventListener("click", (e) => {
-      getActiveDay(e.target.innerHTML);
-      updateEvents(Number(e.target.innerHTML));
-      activeDay = Number(e.target.innerHTML);
-      //remove active
-      days.forEach((day) => {
-        day.classList.remove("active");
-      });
-      //if clicked prev-date or next-date switch to that month
+      const clicked = Number(e.target.textContent);
+      //if clicked prev-date or next-date switch to that month and select the day there
       if (e.target.classList.contains("prev-date")) {
-        prevMonth();
-        //add active to clicked day afte month is change
-        setTimeout(() => {
-          //add active where no prev-date or next-date
-          const days = document.querySelectorAll(".day");
-          days.forEach((day) => {
-            if (
-              !day.classList.contains("prev-date") &&
-              day.innerHTML === e.target.innerHTML
-            ) {
-              day.classList.add("active");
-            }
-          });
-        }, 100);
-      } else if (e.target.classList.contains("next-date")) {
-        nextMonth();
-        //add active to clicked day afte month is changed
-        setTimeout(() => {
-          const days = document.querySelectorAll(".day");
-          days.forEach((day) => {
-            if (
-              !day.classList.contains("next-date") &&
-              day.innerHTML === e.target.innerHTML
-            ) {
-              day.classList.add("active");
-            }
-          });
-        }, 100);
-      } else {
-        e.target.classList.add("active");
+        prevMonth(clicked);
+        return;
       }
+      if (e.target.classList.contains("next-date")) {
+        nextMonth(clicked);
+        return;
+      }
+      activeDay = clicked;
+      getActiveDay(clicked);
+      updateEvents(clicked);
+      days.forEach((d) => d.classList.remove("active"));
+      e.target.classList.add("active");
     });
   });
 }
@@ -216,12 +179,13 @@ dateInput.addEventListener("input", (e) => {
 gotoBtn.addEventListener("click", gotoDate);
 
 function gotoDate() {
-  console.log("here");
   const dateArr = dateInput.value.split("/");
   if (dateArr.length === 2) {
-    if (dateArr[0] > 0 && dateArr[0] < 13 && dateArr[1].length === 4) {
-      month = dateArr[0] - 1;
-      year = dateArr[1];
+    const m = Number(dateArr[0]);
+    const y = Number(dateArr[1]);
+    if (m > 0 && m < 13 && dateArr[1].length === 4) {
+      month = m - 1;
+      year = y;
       initCalendar();
       return;
     }
@@ -250,10 +214,10 @@ function updateEvents(date) {
         events += `<div class="event">
             <div class="title">
               <i class="fas fa-circle"></i>
-              <h3 class="event-title">${event.title}</h3>
+              <h3 class="event-title">${escapeHtml(event.title)}</h3>
             </div>
             <div class="event-time">
-              <span class="event-time">${event.time}</span>
+              <span class="event-time">${escapeHtml(event.time)}</span>
             </div>
         </div>`;
       });
@@ -356,8 +320,6 @@ addEventSubmit.addEventListener("click", () => {
     title: eventTitle,
     time: timeFrom + " - " + timeTo,
   };
-  console.log(newEvent);
-  console.log(activeDay);
   let eventAdded = false;
   if (eventsArr.length > 0) {
     eventsArr.forEach((item) => {
@@ -381,43 +343,33 @@ addEventSubmit.addEventListener("click", () => {
     });
   }
 
-  console.log(eventsArr);
   addEventWrapper.classList.remove("active");
   addEventTitle.value = "";
   addEventFrom.value = "";
   addEventTo.value = "";
   updateEvents(activeDay);
 
-  const activeDayEl = document.querySelector(".day.active");
-  if (!activeDayEl.classList.contains("event")) {
-    activeDayEl.classList.add("event");
-  }
+  document.querySelector(".day.active")?.classList.add("event");
 });
 
 
 eventsContainer.addEventListener("click", (e) => {
-  if (e.target.classList.contains("event")) {
+  const eventEl = e.target.closest(".event");
+  if (eventEl) {
     if (confirm("Are you sure you want to delete this event?")) {
-      const eventTitle = e.target.children[0].children[1].innerHTML;
+      const eventTitle = eventEl.querySelector(".event-title").textContent;
       eventsArr.forEach((event) => {
         if (
           event.day === activeDay &&
           event.month === month + 1 &&
           event.year === year
         ) {
-          event.events.forEach((item, index) => {
-            if (item.title === eventTitle) {
-              event.events.splice(index, 1);
-            }
-          });
+          event.events = event.events.filter((item) => item.title !== eventTitle);
 
           if (event.events.length === 0) {
             eventsArr.splice(eventsArr.indexOf(event), 1);
             //remove event class from day
-            const activeDayEl = document.querySelector(".day.active");
-            if (activeDayEl.classList.contains("event")) {
-              activeDayEl.classList.remove("event");
-            }
+            document.querySelector(".day.active")?.classList.remove("event");
           }
         }
       });
@@ -433,11 +385,12 @@ function saveEvents() {
 
 
 function getEvents() {
-
-  if (localStorage.getItem("events") === null) {
-    return;
+  try {
+    const stored = JSON.parse(localStorage.getItem("events"));
+    if (Array.isArray(stored)) eventsArr.push(...stored);
+  } catch {
+    localStorage.removeItem("events");
   }
-  eventsArr.push(...JSON.parse(localStorage.getItem("events")));
 }
 
 function convertTime(time) {

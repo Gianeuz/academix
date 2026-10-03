@@ -5,7 +5,7 @@ let categories = [
   },
   {
     title: "Health",
-    img: "healthcare.png",
+    img: "sun.png",
   },
   {
     title: "Fitness",
@@ -131,9 +131,13 @@ const saveLocal = () => {
 };
 
 const getLocal = () => {
-  const tasksLocal = JSON.parse(localStorage.getItem("tasks"));
-  if (tasksLocal) {
-    tasks = tasksLocal;
+  try {
+    const tasksLocal = JSON.parse(localStorage.getItem("tasks"));
+    if (Array.isArray(tasksLocal)) {
+      tasks = tasksLocal;
+    }
+  } catch {
+    localStorage.removeItem("tasks");
   }
 };
 
@@ -260,8 +264,9 @@ const renderTasks = () => {
                   />
                 </svg>
               </span>
-              <p>${task.task}</p>
+              <p></p>
         `;
+      label.querySelector("p").textContent = task.task;
       label.prepend(checkbox);
       div.prepend(label);
       tasksContainer.appendChild(div);
@@ -274,10 +279,9 @@ const renderTasks = () => {
         renderTasks();
       });
     });
-
-    renderCategories();
-    updateTotals();
   }
+  renderCategories();
+  updateTotals();
 };
 
 const toggleAddTaskForm = () => {
@@ -288,14 +292,14 @@ const toggleAddTaskForm = () => {
 
 const addTask = (e) => {
   e.preventDefault();
-  const task = taskInput.value;
+  const task = taskInput.value.trim();
   const category = categorySelect.value;
 
   if (task === "") {
     alert("Please enter a task");
   } else {
     const newTask = {
-      id: tasks.length + 1,
+      id: Date.now(),
       task,
       category,
       completed: false,

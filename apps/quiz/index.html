@@ -11,10 +11,13 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="quiz.css" />
+    <link rel="stylesheet" href="style.css" />
     <title>Quiz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png" />
+    <link rel="stylesheet" href="../../assets/css/app-shell.css" />
   </head>
   <body>
+    <a class="home-link" href="../../index.html">Home</a>
     <div class="container">
       <div class="start-screen">
         <h1 class="heading">Quiz</h1>
@@ -25,9 +28,9 @@
             <option value="10">10</option>
             <option value="15">15</option>
             <option value="20">20</option>
-            <option value="20">30</option>
-            <option value="20">40</option>
-            <option value="20">50</option>
+            <option value="30">30</option>
+            <option value="40">40</option>
+            <option value="50">50</option>
           </select>
           <label for="category">Select Category:</label>
           <select id="category">
@@ -67,6 +70,7 @@
             <option value="60">60 seconds</option>
           </select>
         </div>
+        <p class="error-msg hide" id="quiz-error"></p>
         <button class="btn start">Start Quiz</button>
       </div>
       <div class="quiz hide">
@@ -95,7 +99,7 @@
         <button class="btn next">Next</button>
       </div>
       <div class="end-screen hide">
-        <h1 class="heading">Quiz App</h1>
+        <h1 class="heading">Quiz Results</h1>
         <div class="score">
           <span class="score-text">Your score:</span>
           <div>
@@ -107,6 +111,6 @@
       </div>
     </div>
 
-    <script src="quiz.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

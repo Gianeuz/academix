@@ -14,7 +14,6 @@ let words = [
   "shred",
   "cheek",
   "shock",
-  "czech",
   "woman",
   "wreck",
   "court",
@@ -22,7 +21,6 @@ let words = [
   "flake",
   "think",
   "smoke",
-  "unrig",
   "slant",
   "ultra",
   "vague",
@@ -40,32 +38,27 @@ let words = [
   "house",
   "delay",
 ];
+const WORD_SET = new Set(words.map((w) => w.toUpperCase()));
+
 let container = document.querySelector(".container");
 let winScreen = document.querySelector(".win-screen");
 let submitButton = document.querySelector(".submit");
 let inputCount, tryCount, inputRow;
-let backSpaceCount = 0;
 let randomWord, finalWord;
+let busy = false;
 
-//Detect touch device
-const isTouchDevice = () => {
-  try {
-    //We try to create TouchEvent (it would fail for desktops and throw error)
-    document.createEvent("TouchEvent");
-    return true;
-  } catch (e) {
-    return false;
-  }
-};
+//Detect touch device (coarse pointer = finger)
+const isTouchDevice = () => window.matchMedia("(pointer: coarse)").matches;
 
 //Initial Setup
-const startGame = async () => {
+const startGame = () => {
   winScreen.classList.add("hide");
+  submitButton.classList.add("hide");
   container.innerHTML = "";
   inputCount = 0;
-  successCount = 0;
   tryCount = 0;
   finalWord = "";
+  busy = false;
 
   //Creating the grid
   for (let i = 0; i < 6; i++) {
@@ -73,20 +66,24 @@ const startGame = async () => {
     inputGroup.classList.add("input-group");
     for (let j = 0; j < 5; j++) {
       //Disabled by default. We will enable one by one
-      inputGroup.innerHTML += `<input type="text" class="input-box" onkeyup="checker(event)" maxlength="1" disabled>`;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "input-box";
+      input.maxLength = 1;
+      input.disabled = true;
+      input.autocomplete = "off";
+      input.addEventListener("keyup", checker);
+      inputGroup.appendChild(input);
     }
-    await container.appendChild(inputGroup);
+    container.appendChild(inputGroup);
   }
   inputRow = document.querySelectorAll(".input-group");
-  inputBox = document.querySelectorAll(".input-box");
   updateDivConfig(inputRow[tryCount].firstChild, false);
   randomWord = getRandom();
-  console.log(randomWord);
 };
 
 //Get random word
-const getRandom = () =>
-  words[Math.floor(Math.random() * words.length)].toUpperCase();
+const getRandom = () => words[Math.floor(Math.random() * words.length)].toUpperCase();
 
 //Update input to disabled status and set focus
 const updateDivConfig = (element, disabledStatus) => {
@@ -97,12 +94,17 @@ const updateDivConfig = (element, disabledStatus) => {
 };
 
 //Logic for writing in the inputs
-const checker = async (e) => {
+const checker = (e) => {
   let value = e.target.value.toUpperCase();
+  if (value && !/^[A-Z]$/.test(value)) {
+    // ignore non-letters
+    e.target.value = "";
+    return;
+  }
   //disable current input box
   updateDivConfig(e.target, true);
   if (value.length == 1) {
-    //if the word is lesss than 5 length and the button isn't backspace
+    //if the word is less than 5 length and the button isn't backspace
     if (inputCount <= 4 && e.key != "Backspace") {
       //Attach the letter to the final word
       finalWord += value;
@@ -112,28 +114,30 @@ const checker = async (e) => {
       }
     }
     inputCount += 1;
+    if (inputCount > 4 && isTouchDevice()) {
+      submitButton.classList.remove("hide");
+    }
   } else if (value.length == 0 && e.key == "Backspace") {
-    //Empty input box anduser press Backspace
-    finalWord = finalWord.substring(0, finalWord.length - 1);
+    //Empty input box and user pressed Backspace
     if (inputCount == 0) {
       //For first inputbox
       updateDivConfig(e.target, false);
       return false;
     }
-    updateDivConfig(e.target, true);
+    finalWord = finalWord.substring(0, finalWord.length - 1);
     e.target.previousSibling.value = "";
     //enable previous and decrement count
     updateDivConfig(e.target.previousSibling, false);
-    inputCount = -1;
+    inputCount -= 1;
+  } else {
+    // any other key on an empty box: keep it editable
+    updateDivConfig(e.target, false);
   }
 };
 
 //When user presses enter/backspace and all the inputs are filled
 window.addEventListener("keyup", (e) => {
   if (inputCount > 4) {
-    if (isTouchDevice()) {
-      submitButton.classList.remove("hide");
-    }
     if (e.key == "Enter") {
       validateWord();
     } else if (e.key == "Backspace") {
@@ -141,55 +145,67 @@ window.addEventListener("keyup", (e) => {
       finalWord = finalWord.substring(0, finalWord.length - 1);
       updateDivConfig(inputRow[tryCount].lastChild, false);
       inputCount -= 1;
+      submitButton.classList.add("hide");
     }
   }
 });
 
+submitButton.addEventListener("click", () => validateWord());
+
+const isValidWord = async (word) => {
+  if (WORD_SET.has(word)) return true;
+  try {
+    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+    return response.status !== 404;
+  } catch {
+    // Dictionary API unreachable: don't block the player.
+    return true;
+  }
+};
+
 //Comparison Logic
 const validateWord = async () => {
-  if (isTouchDevice()) {
-    submitButton.classList.add("hide");
-  }
-  let failed = false;
+  if (busy || inputCount <= 4 || finalWord.length !== 5) return;
+  busy = true;
+  submitButton.classList.add("hide");
+
   //Get all input boxes of current row
   let currentInputs = inputRow[tryCount].querySelectorAll(".input-box");
-  //Check if it is a valid english word
-  await fetch(
-    `https://api.dictionaryapi.dev/api/v2/entries/en/${finalWord}`
-  ).then((response) => {
-    if (response.status == "404") {
-      console.clear();
-      alert("Please Enter Valid Word");
-      failed = true;
-    }
-  });
 
-  //If not then stop here
-  if (failed) {
+  //Check if it is a valid english word
+  if (!(await isValidWord(finalWord))) {
+    busy = false;
+    alert("Please Enter Valid Word");
+    if (isTouchDevice()) submitButton.classList.remove("hide");
     return false;
   }
-  //Initially set these
+
+  // Two-pass scoring so repeated letters are coloured correctly.
   let successCount = 0;
-  let successLetters = "";
-  //Checks for both words
-  for (let i in randomWord) {
-    //if same then green
-    if (finalWord[i] == randomWord[i]) {
+  const remaining = {};
+  for (let i = 0; i < 5; i++) {
+    if (finalWord[i] === randomWord[i]) {
       currentInputs[i].classList.add("correct");
       successCount += 1;
-      successLetters += randomWord[i];
-    } else if (
-      randomWord.includes(finalWord[i]) &&
-      !successLetters.includes(finalWord[i])
-    ) {
-      //If the letter exist in the chosen word and is not present in the success array then yellow
+    } else {
+      remaining[randomWord[i]] = (remaining[randomWord[i]] || 0) + 1;
+    }
+  }
+  for (let i = 0; i < 5; i++) {
+    if (finalWord[i] === randomWord[i]) continue;
+    if (remaining[finalWord[i]] > 0) {
       currentInputs[i].classList.add("exists");
+      remaining[finalWord[i]] -= 1;
     } else {
       currentInputs[i].classList.add("incorrect");
     }
   }
+
   //Increment try count
   tryCount += 1;
+  inputCount = 0;
+  finalWord = "";
+
   //If all letters are correct
   if (successCount == 5) {
     //Display the win banner after 1 second
@@ -200,22 +216,19 @@ const validateWord = async () => {
         <button onclick="startGame()">New Game</button>
         `;
     }, 1000);
-  } else {
-    //unsuccessful so next attempt
-    inputCount = 0;
-    finalWord = "";
-    if (tryCount == 6) {
-      //all attempts wrong
-      tryCount = 0;
-      winScreen.classList.remove("hide");
-      winScreen.innerHTML = ` <span>You lose</span>
-        <button onclick="startGame()">New Game</button>`;
-      return false;
-    }
-    //for next attempt move to first child of next row
-    updateDivConfig(inputRow[tryCount].firstChild, false);
+    return;
   }
-  inputCount = 0;
+
+  if (tryCount == 6) {
+    //all attempts wrong
+    winScreen.classList.remove("hide");
+    winScreen.innerHTML = ` <span>You lose! The word was <b>${randomWord}</b></span>
+        <button onclick="startGame()">New Game</button>`;
+    return false;
+  }
+  //for next attempt move to first child of next row
+  busy = false;
+  updateDivConfig(inputRow[tryCount].firstChild, false);
 };
 
-window.onload = startGame();
+startGame();

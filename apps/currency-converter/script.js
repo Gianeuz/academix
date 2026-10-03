@@ -6,155 +6,127 @@ const amount = document.getElementById("amount"),
   convertBtn = document.getElementById("convert-icon"),
   calculateBtn = document.querySelector(".convert-btn");
 
-async function getRate() {
-  const response = await fetch(`https://api.exchangerate.host/latest?base=USD`);
-  var data = await response.json();
-  const rates = data.rates;
-  if (response) {
-    // get all curreny names li element
+// Free, key-less endpoint (exchangerate.host now requires an API key).
+const RATES_URL = "https://open.er-api.com/v6/latest/USD";
+// countryflagsapi.com is offline; flagcdn.com serves flags by ISO country code.
+const flagUrl = (currency) => `https://flagcdn.com/w40/${currency.slice(0, 2).toLowerCase()}.png`;
+
+let rates = null; // USD-based rates, loaded once
+
+function setSelected(selectEl, currency) {
+  selectEl.dataset.currency = currency;
+  selectEl.querySelector(".current-code").textContent = currency;
+  const img = selectEl.querySelector(".current-flag");
+  img.style.visibility = "visible";
+  img.src = flagUrl(currency);
+  selectEl.querySelectorAll("li").forEach((li) => {
+    li.classList.toggle("active", li.dataset.currency === currency);
+  });
+}
+
+async function getRates() {
+  calculateBtn.disabled = true;
+  calculateBtn.textContent = "Loading rates...";
+  try {
+    const response = await fetch(RATES_URL);
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    if (data.result !== "success") throw new Error(data["error-type"] || "API error");
+    rates = data.rates;
+
     updateOptions(from, getList(rates));
     updateOptions(to, getList(rates));
-  } else {
-    throw new Error(response.status);
+    setSelected(from, "USD");
+    setSelected(to, rates.PHP ? "PHP" : "EUR");
+    calculateBtn.disabled = false;
+    calculateBtn.textContent = "Convert";
+    calculate();
+  } catch (err) {
+    console.error(err);
+    result.textContent = "Couldn't load rates";
+    calculateBtn.textContent = "Retry";
+    calculateBtn.disabled = false;
   }
 }
-getRate();
+getRates();
 
 function getList(rates) {
-  //extract only keys from array
-  const arrKeys = Object.keys(rates);
-  //li array to hold all the li's
-  let liArr = [];
-  arrKeys.map((item) => {
-    //create a li
+  return Object.keys(rates).map((item) => {
     const li = document.createElement("li");
-    //remove last character from currency to get country code
-    const country = item.slice(0, -1);
-    li.innerHTML = `
-                <img src="https://countryflagsapi.com/png/${country}" alt="" />
-                <span>${item}</span>
-
-        `;
-    //add eventlistner on li
-    li.addEventListener("click", () => {
-      //add the clciked option in select box
-      //select parent of li which is ul and then parent of ul select then child of select span and change its content with item
-      li.parentElement.parentElement.querySelector("span").innerHTML = item;
-      //same for country flag
-      li.parentElement.parentElement.querySelector("img").src = `
-        https://countryflagsapi.com/png/${country}
-        `;
-
-      li.parentElement.querySelectorAll("li").forEach((li) => {
-        li.classList.remove("active");
-        //remove active on prev active li then add on clicked one
-      });
-      li.classList.add("active");
-      //call calculate when any option is clciked
+    li.dataset.currency = item;
+    li.innerHTML = `<img src="${flagUrl(item)}" alt="" loading="lazy" /><span>${item}</span>`;
+    // Some currencies (e.g. XAF, XDR) have no single country flag.
+    li.querySelector("img").addEventListener("error", (e) => {
+      e.target.style.visibility = "hidden";
+    });
+    li.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const selectEl = li.closest(".select");
+      setSelected(selectEl, item);
+      selectEl.classList.remove("active");
       calculate();
     });
-    //push option in array
-    liArr.push(li);
+    return li;
   });
-  //return array of all options
-  return liArr;
-}
-//we got all the option now lets add in select ul
-
-function updateOptions(select, options) {
-  ul = document.createElement("ul");
-  options.forEach((option) => {
-    //append all the options as child of ul
-    ul.appendChild(option);
-  });
-  //append ul as child of select
-  select.appendChild(ul);
 }
 
-//now lets create a function to convert rates
+function updateOptions(selectEl, options) {
+  selectEl.querySelector("ul")?.remove();
+  const ul = document.createElement("ul");
+  options.forEach((option) => ul.appendChild(option));
+  selectEl.appendChild(ul);
+}
 
-async function calculate() {
-  //if amount is empty or zero do nothing
-  if (amount.value === "" || amount.value === "0") {
+function calculate() {
+  if (!rates) return getRates();
+  const value = parseFloat(amount.value);
+  const fromCurrency = from.dataset.currency;
+  const toCurrency = to.dataset.currency;
+  if (!fromCurrency || !toCurrency) return;
+
+  const rate = rates[toCurrency] / rates[fromCurrency];
+  document.getElementById("unit-rate").textContent = `1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}`;
+
+  if (isNaN(value) || value <= 0) {
+    result.textContent = `0 ${toCurrency}`;
     return;
   }
-  //update button
-  calculateBtn.innerHTML = "Calculating...";
-  calculateBtn.disabled = true;
-
-  //select from curerncy and to curerncy
-
-  const fromCurrency = from.querySelector("span").innerHTML;
-  const toCurrency = to.querySelector("span").innerHTML;
-  const fromAmount = amount.value;
-  // we will do fetch directly converted rate so we dont need to do maths
-  await fetch(
-    `
-https://api.exchangerate.host/latest?base=${fromCurrency}&symbols=${toCurrency}&amount=${amount.value}&places=2
-    `
-    // base is the from currency which we want to conver
-    // symbols is the currency in which we want to conver we can user one ore more comma separated
-    //amount is the value to be converted
-    // place are after the decimal part
-  )
-    .then((res) => res.json())
-    .then((data) => {
-      //select on required rate form data
-      const rate = data.rates[toCurrency];
-      //update result
-      result.innerHTML = `${rate} ${toCurrency}`;
-    });
-  //restroe button
-  calculateBtn.innerHTML = "Convert";
-  calculateBtn.disabled = false;
+  const converted = value * rate;
+  result.textContent = `${converted.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })} ${toCurrency}`;
 }
 
 //toggle active class in select when clicked
-select.forEach((item) => [
+select.forEach((item) => {
   item.addEventListener("click", () => {
+    select.forEach((other) => other !== item && other.classList.remove("active"));
     item.classList.toggle("active");
-  }),
-]);
+  });
+});
 
-//lets a document click listner to remove active when clicked outside select
-
+//remove active when clicked outside select
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".select")) {
-    //if clicked outside
-    select.forEach((item) => {
-      item.classList.remove("active");
-    });
+    select.forEach((item) => item.classList.remove("active"));
   }
 });
 
-//add calculate on input
-
 amount.addEventListener("input", function () {
-  // remove other characters than numbers
-  this.value = this.value.replace(/[^0-9.]/g, "");
+  // keep only digits and a single dot
+  this.value = this.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
   calculate();
 });
 
-//calculate on button click
+calculateBtn.addEventListener("click", calculate);
 
-calculateBtn.addEventListener("click", () => {
-  calculate();
-});
-
-//exchange value on arrows click
-
+//swap currencies on arrows click
 convertBtn.addEventListener("click", () => {
-  //get and store currently selected value then replace
-  const fromSelected = from.querySelector("span").innerHTML;
-  const toSelected = to.querySelector("span").innerHTML;
-  const fromImg = from.querySelector("img").src;
-  const toImg = to.querySelector("img").src;
-  from.querySelector("span").innerHTML = toSelected;
-  to.querySelector("span").innerHTML = fromSelected;
-  from.querySelector("img").src = toImg;
-  to.querySelector("img").src = fromImg;
-  //calculate after exchange
+  const fromSelected = from.dataset.currency;
+  const toSelected = to.dataset.currency;
+  if (!fromSelected || !toSelected) return;
+  setSelected(from, toSelected);
+  setSelected(to, fromSelected);
   calculate();
 });
-
-/// its done hope you like it dont forget to like and subscribe see you in next video

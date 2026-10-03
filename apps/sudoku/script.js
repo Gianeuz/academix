@@ -1,8 +1,7 @@
-
 var numSelected = null;
-var tileSelected = null;
-
 var errors = 0;
+var filled = 0;
+var solved = false;
 
 var board = [
     "--74916-5",
@@ -28,11 +27,18 @@ var solution = [
     "812945763"
 ]
 
-window.onload = function() {
+var emptyTiles = board.join("").split("").filter((ch) => ch === "-").length;
+
+window.addEventListener("DOMContentLoaded", function() {
     setGame();
-}
+    document.getElementById("restart").addEventListener("click", resetGame);
+    document.addEventListener("keydown", onKey);
+});
 
 function setGame() {
+    const digits = document.getElementById("digits");
+    const boardEl = document.getElementById("board");
+
     // Digits 1-9
     for (let i = 1; i <= 9; i++) {
         //<div id="1" class="number">1</div>
@@ -41,7 +47,7 @@ function setGame() {
         number.innerText = i;
         number.addEventListener("click", selectNumber);
         number.classList.add("number");
-        document.getElementById("digits").appendChild(number);
+        digits.appendChild(number);
     }
 
     // Board 9x9
@@ -61,7 +67,7 @@ function setGame() {
             }
             tile.addEventListener("click", selectTile);
             tile.classList.add("tile");
-            document.getElementById("board").append(tile);
+            boardEl.append(tile);
         }
     }
 }
@@ -74,24 +80,56 @@ function selectNumber(){
     numSelected.classList.add("number-selected");
 }
 
-function selectTile() {
-    if (numSelected) {
-        if (this.innerText != "") {
-            return;
-        }
-
-        // "0-0" "0-1" .. "3-1"
-        let coords = this.id.split("-"); //["0", "0"]
-        let r = parseInt(coords[0]);
-        let c = parseInt(coords[1]);
-
-        if (solution[r][c] == numSelected.id) {
-            this.innerText = numSelected.id;
-        }
-        else {
-            errors += 1;
-            document.getElementById("errors").innerText = errors;
-        }
+function onKey(e) {
+    if (e.key >= "1" && e.key <= "9") {
+        selectNumber.call(document.getElementById(e.key));
     }
 }
 
+function selectTile() {
+    if (!numSelected || solved) {
+        return;
+    }
+    if (this.innerText != "") {
+        return;
+    }
+
+    // "0-0" "0-1" .. "3-1"
+    let coords = this.id.split("-"); //["0", "0"]
+    let r = parseInt(coords[0]);
+    let c = parseInt(coords[1]);
+
+    if (solution[r][c] == numSelected.id) {
+        this.innerText = numSelected.id;
+        this.classList.add("tile-filled");
+        filled += 1;
+        if (filled === emptyTiles) {
+            solved = true;
+            setStatus(`Solved! You finished with ${errors} mistake${errors === 1 ? "" : "s"}.`, "win");
+        }
+    }
+    else {
+        errors += 1;
+        document.getElementById("errors").innerText = errors;
+        this.classList.add("tile-wrong");
+        setTimeout(() => this.classList.remove("tile-wrong"), 400);
+    }
+}
+
+function setStatus(text, cls) {
+    const status = document.getElementById("status");
+    status.textContent = text;
+    status.className = "status" + (cls ? " " + cls : "");
+}
+
+function resetGame() {
+    errors = 0;
+    filled = 0;
+    solved = false;
+    document.getElementById("errors").innerText = 0;
+    document.querySelectorAll(".tile:not(.tile-start)").forEach((tile) => {
+        tile.innerText = "";
+        tile.classList.remove("tile-filled");
+    });
+    setStatus("Pick a number, then tap an empty tile.");
+}

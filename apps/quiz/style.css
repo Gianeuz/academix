@@ -199,3 +199,10 @@ select {
     border-radius: 0;
   }
 }
+
+.error-msg {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-bottom: 12px;
+  text-align: center;
+}

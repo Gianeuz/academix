@@ -11,46 +11,44 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="cur.css" />
+    <link rel="stylesheet" href="style.css" />
     <title>Currency Converter</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png" />
+    <link rel="stylesheet" href="../../assets/css/app-shell.css" />
   </head>
   <body>
-    <h5 class="heading">Currency Convert</h5>
+    <a class="home-link" href="../../index.html">Home</a>
+    <h1 class="heading">Currency Converter</h1>
     <div class="wrapper">
-      <p>exchange rate</p>
+      <p>converted amount</p>
       <p id="rate">0</p>
+      <p id="unit-rate" class="unit-rate"></p>
       <label for="amount">amount</label>
-      <input type="text" id="amount" value="0" />
+      <input type="text" id="amount" value="1" inputmode="decimal" />
       <div class="fromto">
         <div class="from">
-          <label for="">from</label>
+          <label>from</label>
           <div class="select" id="from">
-            <img src="https://countryflagsapi.com/png/us" alt="" />
-            <span>USD</span>
+            <img class="current-flag" src="https://flagcdn.com/w40/us.png" alt="" />
+            <span class="current-code">USD</span>
             <i class="fa-solid fa-caret-down"></i>
-            <!-- we will add option through javascript -->
-            <ul>
-              <li>
-                <img src="https://countryflagsapi.com/png/us" alt="" />
-                <span>USD</span>
-              </li>
-            </ul>
+            <!-- options are added by script.js -->
           </div>
         </div>
-        <i id="convert-icon" class="fa-solid fa-arrow-right-arrow-left"></i>
+        <i id="convert-icon" class="fa-solid fa-arrow-right-arrow-left" title="Swap currencies"></i>
         <div class="to">
-          <label for="">to</label>
+          <label>to</label>
           <div class="select" id="to">
-            <img src="https://countryflagsapi.com/png/us" alt="" />
-            <span>USD</span>
+            <img class="current-flag" src="https://flagcdn.com/w40/eu.png" alt="" />
+            <span class="current-code">EUR</span>
             <i class="fa-solid fa-caret-down"></i>
           </div>
         </div>
       </div>
       <button class="convert-btn">convert</button>
-      <p class="credits">Crafted with ❤️ by Open Source Coding</p>
+      <p class="credits">Rates by open.er-api.com · Crafted with ❤️ by Open Source Coding</p>
     </div>
 
-    <script src="cur.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

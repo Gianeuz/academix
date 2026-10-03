@@ -27,24 +27,23 @@ const winCombos = [
 for (let i = 0; i < cells.length; i++) {
   cells[i].addEventListener("click", cellClicked);
 }
+let drawCount = 0;
+
 function cellClicked(e) {
-  if (flag) {
-    if (e.target.innerHTML === "") {
-      e.target.appendChild(addImg(currentPlayer));
-      checkWinner();
-      checkDraw();
-      if (currentPlayer === playerX) {
-        currentPlayer = playerO;
-      } else {
-        currentPlayer = playerX;
-      }
-    }
+  const cell = e.currentTarget;
+  if (!flag || cell.innerHTML !== "") return;
+
+  cell.appendChild(addImg(currentPlayer));
+  if (!checkWinner()) {
+    checkDraw();
   }
+  currentPlayer = currentPlayer === playerX ? playerO : playerX;
 }
 
 function addImg(type) {
   const img = document.createElement("img");
-  img.src = `${type}.png`;
+  img.src = `${type.toLowerCase()}.png`;
+  img.alt = type;
   return img;
 }
 
@@ -67,13 +66,18 @@ function checkWinner() {
         reset();
         toast(`level ${currentLevel}`);
       }, 2000);
+      return true;
     }
   }
+  return false;
 }
 
 function checkDraw() {
   if ([...cells].every((cell) => cell.innerHTML !== "")) {
     toast("its a draw");
+    flag = false;
+    drawCount++;
+    draws.textContent = drawCount;
     currentLevel++;
     setTimeout(() => {
       reset();
@@ -113,8 +117,11 @@ resetBtn.addEventListener("click", () => {
   currentLevel = 1;
   playerOScore = 0;
   playerXScore = 0;
+  drawCount = 0;
+  currentPlayer = playerX;
   playerOScoreSpan.textContent = playerOScore;
   playerXScoreSpan.textContent = playerXScore;
+  draws.textContent = drawCount;
   toast("game reset!");
   setTimeout(() => {
     toast(`level ${currentLevel}`);

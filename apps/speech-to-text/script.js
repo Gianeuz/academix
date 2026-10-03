@@ -20,6 +20,13 @@ function populateLanguages() {
 
 populateLanguages();
 
+if (!SpeechRecognition) {
+  recordBtn.disabled = true;
+  recordBtn.querySelector("p").textContent = "Not supported in this browser";
+  result.textContent =
+    "Speech recognition isn't available in this browser. Please use Chrome, Edge or Safari.";
+}
+
 function speechToText() {
   try {
     recognition = new SpeechRecognition();
@@ -30,24 +37,23 @@ function speechToText() {
     recognition.start();
     recognition.onresult = (event) => {
       const speechResult = event.results[0][0].transcript;
-   
+
       if (event.results[0].isFinal) {
-        result.innerHTML += " " + speechResult;
-        result.querySelector("p").remove();
+        result.querySelector(".interim")?.remove();
+        result.appendChild(document.createTextNode(" " + speechResult));
       } else {
-   
-        if (!document.querySelector(".interim")) {
-          const interim = document.createElement("p");
+        let interim = result.querySelector(".interim");
+        if (!interim) {
+          interim = document.createElement("p");
           interim.classList.add("interim");
           result.appendChild(interim);
         }
-       
-        document.querySelector(".interim").innerHTML = " " + speechResult;
+        interim.textContent = " " + speechResult;
       }
       downloadBtn.disabled = false;
     };
     recognition.onspeechend = () => {
-      speechToText();
+      if (recording) speechToText();
     };
     recognition.onerror = (event) => {
       stopRecording();
@@ -66,9 +72,8 @@ function speechToText() {
       }
     };
   } catch (error) {
-    recording = false;
-
-    console.log(error);
+    stopRecording();
+    console.error(error);
   }
 }
 
@@ -82,10 +87,10 @@ recordBtn.addEventListener("click", () => {
 });
 
 function stopRecording() {
-  recognition.stop();
+  recording = false;
+  recognition?.stop();
   recordBtn.querySelector("p").innerHTML = "Start Listening";
   recordBtn.classList.remove("recording");
-  recording = false;
 }
 
 function download() {

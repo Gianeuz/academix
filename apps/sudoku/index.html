@@ -1,25 +1,24 @@
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width initial-scale=1.0 user-scalable=no">
-        <title>Sudoku</title>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku | ACADEMIX</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png" />
+    <link rel="stylesheet" href="../../assets/css/app-shell.css" />
+    <script src="script.js" defer></script>
+  </head>
 
-        <link rel="stylesheet" href="sudoku.css">
-        <script src="sudoku.js"></script>
-    </head>
+  <body>
+    <a class="home-link" href="../../index.html">Home</a>
+    <h1>Sudoku</h1>
+    <hr />
+    <h2>Mistakes: <span id="errors">0</span></h2>
+    <p id="status" class="status" aria-live="polite">Pick a number, then tap an empty tile.</p>
 
-    <body>
-        <h1>Sudoku</h1>
-        <hr>
-        <h2 id="errors">0</h2>
-
-       
-        <div id="board"></div>
-        <br>
-        <div id="digits">
-        </div>
-
-    </body>
-
-
+    <div id="board"></div>
+    <div id="digits"></div>
+    <button id="restart" class="restart">Restart</button>
+  </body>
 </html>

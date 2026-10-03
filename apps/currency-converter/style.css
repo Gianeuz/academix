@@ -181,3 +181,26 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* --- fixes --- */
+.wrapper {
+  max-width: 92vw;
+  position: relative;
+}
+.wrapper .unit-rate {
+  margin: -20px 0 20px;
+  font-size: 13px;
+  text-transform: none;
+}
+.fromto .select ul {
+  z-index: 10;
+  min-width: 110px;
+}
+.fromto .select ul li span {
+  text-transform: uppercase;
+}
+.credits {
+  position: static;
+  transform: none;
+  margin-top: 20px;
+}

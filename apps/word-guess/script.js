@@ -33,7 +33,9 @@ const generateRandomValue = (array) => Math.floor(Math.random() * array.length);
 
 //Block all the buttons
 const blocker = () => {
-  let lettersButtons = document.querySelectorAll(".letters");
+  document.querySelectorAll(".letters").forEach((button) => {
+    button.disabled = true;
+  });
   stopGame();
 };
 
@@ -74,6 +76,7 @@ const init = () => {
   word.innerText = "";
   randomHint = "";
   message.innerText = "";
+  resultText.innerText = "";
   userInpSection.innerHTML = "";
   letterContainer.classList.add("hide");
   letterContainer.innerHTML = "";

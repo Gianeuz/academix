@@ -7,6 +7,7 @@ const errorMessage = document.getElementById("error");
 const addQuestion = document.getElementById("add-flashcard");
 const closeBtn = document.getElementById("close-btn");
 let editBool = false;
+let hideQuestion, submitQuestion;
 
 
 addQuestion.addEventListener("click", () => {
@@ -34,8 +35,8 @@ cardButton.addEventListener(
   "click",
   (submitQuestion = () => {
     editBool = false;
-    tempQuestion = question.value.trim();
-    tempAnswer = answer.value.trim();
+    const tempQuestion = question.value.trim();
+    const tempAnswer = answer.value.trim();
     if (!tempQuestion || !tempAnswer) {
       errorMessage.classList.remove("hide");
     } else {
@@ -54,8 +55,10 @@ function viewlist() {
   var div = document.createElement("div");
   div.classList.add("card");
  
-  div.innerHTML += `
-  <p class="question-div">${question.value}</p>`;
+  const displayQuestion = document.createElement("p");
+  displayQuestion.classList.add("question-div");
+  displayQuestion.innerText = question.value;
+  div.appendChild(displayQuestion);
  
   var displayAnswer = document.createElement("p");
   displayAnswer.classList.add("answer-div", "hide");
@@ -66,7 +69,8 @@ function viewlist() {
   link.setAttribute("href", "#");
   link.setAttribute("class", "show-hide-btn");
   link.innerHTML = "Show/Hide";
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
     displayAnswer.classList.toggle("hide");
   });
 
@@ -82,6 +86,7 @@ function viewlist() {
   editButton.addEventListener("click", () => {
     editBool = true;
     modifyElement(editButton, true);
+    container.classList.add("hide");
     addQuestionCard.classList.remove("hide");
   });
   buttonsCon.appendChild(editButton);

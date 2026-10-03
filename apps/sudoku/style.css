@@ -1,73 +1,117 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
+    margin: 0;
+    padding: 60px 12px 24px;
+    background: #f7f7fb;
+    color: #222;
 }
 
 hr {
-    width: 500px;
+    width: min(500px, 92vw);
 }
 
 #errors {
     color: coral;
 }
 
-#board {
-    width: 450px;
-    height: 450px;
+.status {
+    min-height: 1.4em;
+    color: #555;
+}
+.status.win {
+    color: #2e9d5b;
+    font-weight: bold;
+}
 
+#board {
+    --size: min(450px, 94vw);
+    width: var(--size);
+    height: var(--size);
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    background: #fff;
+    border: 2px solid black;
 }
 
 .tile {
-    width: 48px; 
-    height: 48px;
     border: 1px solid lightgray;
+    cursor: pointer;
 
     /* Text */
-    font-size: 20px;
+    font-size: clamp(14px, 4.5vw, 20px);
     font-weight: bold;
     display: flex;
     justify-content: center;
     align-items: center;
+    user-select: none;
+}
+.tile:not(.tile-start):hover {
+    background: #eef3ff;
 }
 
 #digits {
-    width: 450px;
-    height: 50px;
-
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
+    width: min(450px, 94vw);
+    margin: 14px auto 0;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
 }
 
 .number {
-    width: 44px; 
-    height: 44px;
+    aspect-ratio: 1;
     border: 1px solid black;
-    margin: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: #fff;
 
     /* Text */
-    font-size: 20px;
+    font-size: clamp(14px, 4.5vw, 20px);
     font-weight: bold;
     display: flex;
     justify-content: center;
     align-items: center;
+    user-select: none;
 }
 
 .number-selected {
     background-color: gray;
+    color: #fff;
 }
 
 .tile-start {
     background-color: whitesmoke;
+    cursor: default;
+}
+
+.tile-filled {
+    color: #3366cc;
+}
+
+.tile-wrong {
+    background-color: #ffd6d6;
 }
 
 .horizontal-line {
-    border-bottom: 1px solid black;
+    border-bottom: 2px solid black;
 }
 
 .vertical-line {
-    border-right: 1px solid black;
+    border-right: 2px solid black;
+}
+
+.restart {
+    margin-top: 18px;
+    padding: 8px 22px;
+    font-size: 16px;
+    border: 1px solid #222;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+.restart:hover {
+    background: #222;
+    color: #fff;
 }
