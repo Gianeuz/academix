@@ -3,20 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ACADEMIX — Learn, Practice &amp; Play</title>
+    <title>ACADEMIX — Learn, Practice &amp; Play | All-in-One Student E-Learning Hub</title>
     <meta
       name="description"
-      content="ACADEMIX is a free e-learning hub with quizzes, flashcards, a to-do list, calendar, calculator, speech-to-text and brain games for students."
+      content="ACADEMIX is a modern, free e-learning platform with 12 interactive student apps including quizzes, flashcards, a task to-do list, calendar, calculator, speech-to-text dictation, and brain games."
     />
+    <meta
+      name="keywords"
+      content="ACADEMIX, e-learning, study apps, student tools, flashcards, quizzes, to-do list, calendar, speech to text, brain games, sudoku, wordle, memory cards"
+    />
+    <meta name="theme-color" content="#0a0f1d" />
 
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ACADEMIX — Learn, Practice &amp; Play" />
+    <meta
+      property="og:description"
+      content="A premier suite of 12 free study utilities, productivity planners, and brain training games for students worldwide."
+    />
+    <meta property="og:image" content="assets/images/preview.png" />
+
+    <!-- Favicon & Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="assets/icons/site.webmanifest" />
     <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#0dabb9" />
     <meta name="msapplication-config" content="assets/icons/browserconfig.xml" />
-    <meta name="theme-color" content="#d3f5ec" />
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
@@ -24,131 +47,908 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
-    <nav>
-      <div class="logo">
-        <a href="#home"><h4>ACADEMIX</h4></a>
-      </div>
-      <ul class="nav-links">
-        <li class="active"><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li class="has-child">
-          <a href="#">Explore</a>
-          <ul class="sub-menu">
-            <li><a href="apps/quiz/index.html">Quiz</a></li>
-            <li><a href="apps/todo/index.html">To-Do List</a></li>
-            <li><a href="apps/flashcards/index.html">Flashcards</a></li>
-            <li class="has-child">
-              <a href="#">Accessibility</a>
-              <ul class="sub-menu">
-                <li><a href="apps/calendar/index.html">Calendar</a></li>
-                <li><a href="apps/speech-to-text/index.html">Speech to Text</a></li>
-                <li><a href="apps/calculator/index.html">Calculator</a></li>
-                <li><a href="apps/currency-converter/index.html">Currency Converter</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li class="has-child">
-          <a href="#">More</a>
-          <ul class="sub-menu right">
-            <li>
-              <a href="https://discord.gg/puexthVMmz" target="_blank" rel="noopener">Interaction</a>
-            </li>
-            <li class="has-child">
-              <a href="#">Games</a>
-              <ul class="sub-menu right">
-                <li><a href="apps/sudoku/index.html">Sudoku</a></li>
-                <li><a href="apps/tic-tac-toe/index.html">Tic-Tac-Toe</a></li>
-                <li><a href="apps/word-guess/index.html">Word Guessing Game</a></li>
-                <li><a href="apps/wordle/index.html">Wordle</a></li>
-                <li><a href="apps/memory-cards/index.html">Memory Cards</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
-      <div class="right-side">
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+    <!-- Cinematic Intro Animation Splash Screen -->
+    <div id="intro-splash" class="intro-splash" aria-hidden="false" role="dialog" aria-label="Intro Welcome Screen">
+      <div class="intro-backdrop-mesh"></div>
+      <div class="intro-content">
+        <div class="intro-logo-wrapper">
+          <div class="intro-glow-ring"></div>
+          <div class="intro-orbit-particles">
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+          </div>
+          <img src="assets/images/logo.png" alt="ACADEMIX Logo" class="intro-logo-img" />
+        </div>
+
+        <div class="intro-text-wrapper">
+          <h1 class="intro-title">
+            <span class="letter">A</span><span class="letter">C</span><span class="letter">A</span><span class="letter">D</span><span class="letter">E</span><span class="letter">M</span><span class="letter">I</span><span class="letter">X</span>
+          </h1>
+          <p class="intro-tagline">LEARN &bull; PRACTICE &bull; PLAY</p>
+        </div>
+
+        <div class="intro-loader-box">
+          <div class="intro-progress-track">
+            <div class="intro-progress-fill" id="intro-progress-bar"></div>
+          </div>
+          <div class="intro-meta">
+            <span class="intro-status" id="intro-status-text">INITIALIZING LEARNING ENVIRONMENT...</span>
+            <span class="intro-pct" id="intro-progress-pct">0%</span>
+          </div>
+        </div>
+
+        <button class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Introduction">
+          <span>Skip Intro</span>
+          <kbd>Esc</kbd>
         </button>
-        <a class="btn" id="discord-btn" href="https://discord.gg/puexthVMmz" target="_blank" rel="noopener">
-          Join Discord
+      </div>
+    </div>
+
+    <!-- Ambient Glowing Background Canvas/Mesh -->
+    <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-3" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-container">
+        <a href="#home" class="logo" aria-label="ACADEMIX Home">
+          <img src="assets/images/logo.png" alt="" class="logo-badge" />
+          <span class="logo-text">ACADEMIX</span>
         </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li class="active"><a href="#home">Home</a></li>
+          <li>
+            <a href="#apps" class="nav-link-apps">
+              Apps
+              <span class="badge-count">12</span>
+            </a>
+          </li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          
+          <!-- Explore Dropdown -->
+          <li class="has-child">
+            <a href="#apps" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              Explore Suite
+              <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
+            </a>
+            <div class="sub-menu mega-menu" role="menu">
+              <div class="mega-column">
+                <span class="column-title"><i class="fa-solid fa-graduation-cap"></i> Study &amp; Learning</span>
+                <a href="apps/quiz/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                  <div class="item-text">
+                    <strong>Quiz</strong>
+                    <span>Test your knowledge with trivia</span>
+                  </div>
+                </a>
+                <a href="apps/flashcards/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-layer-group"></i></div>
+                  <div class="item-text">
+                    <strong>Flashcards</strong>
+                    <span>Active recall &amp; memory cards</span>
+                  </div>
+                </a>
+                <a href="apps/speech-to-text/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                  <div class="item-text">
+                    <strong>Speech to Text</strong>
+                    <span>Real-time voice dictation</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="mega-column">
+                <span class="column-title"><i class="fa-solid fa-bolt"></i> Productivity</span>
+                <a href="apps/todo/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-list-check"></i></div>
+                  <div class="item-text">
+                    <strong>To-Do List</strong>
+                    <span>Task priorities &amp; deadlines</span>
+                  </div>
+                </a>
+                <a href="apps/calendar/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                  <div class="item-text">
+                    <strong>Calendar</strong>
+                    <span>Study planner &amp; event schedule</span>
+                  </div>
+                </a>
+                <a href="apps/calculator/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-calculator"></i></div>
+                  <div class="item-text">
+                    <strong>Calculator</strong>
+                    <span>Quick calculation keypad</span>
+                  </div>
+                </a>
+                <a href="apps/currency-converter/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                  <div class="item-text">
+                    <strong>Currency Converter</strong>
+                    <span>Real-time exchange rates</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="mega-column">
+                <span class="column-title"><i class="fa-solid fa-gamepad"></i> Brain Games</span>
+                <a href="apps/sudoku/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-table-cells"></i></div>
+                  <div class="item-text">
+                    <strong>Sudoku</strong>
+                    <span>9x9 logical deduction puzzle</span>
+                  </div>
+                </a>
+                <a href="apps/wordle/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-spell-check"></i></div>
+                  <div class="item-text">
+                    <strong>Wordle</strong>
+                    <span>5-letter daily word guess</span>
+                  </div>
+                </a>
+                <a href="apps/memory-cards/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-brain"></i></div>
+                  <div class="item-text">
+                    <strong>Memory Cards</strong>
+                    <span>Card flip concentration match</span>
+                  </div>
+                </a>
+                <a href="apps/tic-tac-toe/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-xmarks-lines"></i></div>
+                  <div class="item-text">
+                    <strong>Tic-Tac-Toe</strong>
+                    <span>Classic 2-player grid match</span>
+                  </div>
+                </a>
+                <a href="apps/word-guess/index.html" class="menu-item" role="menuitem">
+                  <div class="item-icon"><i class="fa-solid fa-font"></i></div>
+                  <div class="item-text">
+                    <strong>Word Guess</strong>
+                    <span>Solve words with letter clues</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="right-side">
+          <a
+            class="btn btn-discord"
+            id="discord-btn"
+            href="https://discord.gg/puexthVMmz"
+            target="_blank"
+            rel="noopener"
+            aria-label="Join Discord Server"
+          >
+            <i class="fa-brands fa-discord"></i>
+            <span>Join Discord</span>
+          </a>
+
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+          </button>
+        </div>
       </div>
     </nav>
 
-    <main id="home">
-      <div class="container">
-        <h1>Welcome to <br />ACADEMIX</h1>
-        <h2>
-          Want Interactions? Join our
-          <a href="https://discord.gg/puexthVMmz" target="_blank" rel="noopener">Discord</a> server
-        </h2>
-        <div class="typewriter-wrap">
-          <h3 id="typewriter" aria-live="polite"></h3>
+    <!-- Hero Section -->
+    <main id="home" class="hero-section">
+      <div class="hero-container">
+        <div class="hero-badge animate-fade-in">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Free Student E-Learning &amp; Brain Training Ecosystem</span>
         </div>
-        <button class="startbut" id="get-started">Get Started</button>
+
+        <h1 class="hero-title animate-slide-up">
+          Empower Your Mind to <br />
+          <span class="gradient-text">Learn, Practice &amp; Play</span>
+        </h1>
+
+        <p class="hero-desc animate-slide-up-delay-1">
+          ACADEMIX brings together 12 interactive study utilities, task managers, and brain-sharpening
+          games in one sleek, distraction-free platform. Free forever, ad-free, and open to all learners.
+        </p>
+
+        <div class="typewriter-container animate-slide-up-delay-2">
+          <div class="typewriter-box">
+            <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+            <span id="typewriter" class="typewriter-text" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group animate-slide-up-delay-3">
+          <a href="#apps" class="btn btn-primary" id="get-started">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore 12 Free Apps</span>
+          </a>
+          <a
+            href="https://discord.gg/puexthVMmz"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary"
+          >
+            <i class="fa-brands fa-discord"></i>
+            <span>Discord Community</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="hero-stats animate-fade-in-delay">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-cubes"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">12+</span>
+              <span class="stat-label">Interactive Apps</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-gift"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Free &amp; Open Source</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">0</span>
+              <span class="stat-label">Ads or Distractions</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">3-in-1</span>
+              <span class="stat-label">Study, Tools &amp; Games</span>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
 
-    <section id="about">
-      <h2 id="black">ABOUT US</h2>
-      <div class="maincontainer">
-        <div class="abous">
-          <h3 class="about-subtitle">Transforming the Way People Learn</h3>
-          <div class="para">
+    <!-- Apps Showcase Section -->
+    <section id="apps" class="section apps-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <span class="section-badge">
+            <i class="fa-solid fa-grid-2"></i> Application Directory
+          </span>
+          <h2 class="section-title">Explore Our 12 Interactive Student Apps</h2>
+          <p class="section-subtitle">
+            Choose from study aids, productivity planners, and mind games built to elevate your academic journey.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="apps-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="app-search"
+              placeholder="Search apps by title, skill, or keywords (e.g., math, flashcard, memory, task)..."
+              aria-label="Search apps"
+            />
+            <button id="clear-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="App categories">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>All Apps</span>
+              <span class="filter-count" id="count-all">12</span>
+            </button>
+            <button class="filter-tab" data-filter="study" role="tab" aria-selected="false">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Study &amp; Learning</span>
+              <span class="filter-count" id="count-study">3</span>
+            </button>
+            <button class="filter-tab" data-filter="productivity" role="tab" aria-selected="false">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Productivity &amp; Tools</span>
+              <span class="filter-count" id="count-productivity">4</span>
+            </button>
+            <button class="filter-tab" data-filter="games" role="tab" aria-selected="false">
+              <i class="fa-solid fa-gamepad"></i>
+              <span>Brain Games</span>
+              <span class="filter-count" id="count-games">5</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Apps Grid -->
+        <div class="apps-grid" id="apps-grid">
+          <!-- 1. Quiz -->
+          <article class="app-card" data-category="study" data-keywords="quiz test trivia questions study practice education multiple choice">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-study">Study &amp; Learning</div>
+              <div class="app-icon-wrap icon-teal">
+                <i class="fa-solid fa-clipboard-question"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Quiz Hub</h3>
+              <p class="app-desc">
+                Test your knowledge across customizable question counts and multiple topics with live score tracking and feedback.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Trivia</span>
+                <span class="tag">Self-Testing</span>
+                <span class="tag">Timed</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/quiz/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Flashcards -->
+          <article class="app-card" data-category="study" data-keywords="flashcards active recall memory study cards revision notes terms vocabulary">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-study">Study &amp; Learning</div>
+              <div class="app-icon-wrap icon-cyan">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Study Flashcards</h3>
+              <p class="app-desc">
+                Create, organize, and flip custom digital flashcards to master difficult definitions, formulas, and concepts through active recall.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Active Recall</span>
+                <span class="tag">Flip Cards</span>
+                <span class="tag">Custom Decks</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/flashcards/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Speech to Text -->
+          <article class="app-card" data-category="study" data-keywords="speech to text dictation voice microphone audio transcription accessibility notes">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-study">Study &amp; Learning</div>
+              <div class="app-icon-wrap icon-emerald">
+                <i class="fa-solid fa-microphone-lines"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Speech to Text</h3>
+              <p class="app-desc">
+                Transcribe lectures and dictate study notes effortlessly in real-time with comprehensive multi-language voice recognition.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Voice Dictation</span>
+                <span class="tag">Multi-Language</span>
+                <span class="tag">Accessibility</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/speech-to-text/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. To-Do List -->
+          <article class="app-card" data-category="productivity" data-keywords="todo to-do list tasks productivity checklist homework assignments deadlines organization">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-productivity">Productivity</div>
+              <div class="app-icon-wrap icon-indigo">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Task &amp; To-Do Manager</h3>
+              <p class="app-desc">
+                Keep track of daily assignments, group projects, and study milestones with category tagging, progress bars, and priorities.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Task Tracking</span>
+                <span class="tag">Priorities</span>
+                <span class="tag">Categories</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/todo/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Calendar -->
+          <article class="app-card" data-category="productivity" data-keywords="calendar schedule events reminders agenda exam dates timetable planning">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-productivity">Productivity</div>
+              <div class="app-icon-wrap icon-blue">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Event &amp; Study Calendar</h3>
+              <p class="app-desc">
+                Full-featured interactive month calendar to plan out exam schedules, project deadlines, and set persistent reminders.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Events</span>
+                <span class="tag">Reminders</span>
+                <span class="tag">Monthly View</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/calendar/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Calculator -->
+          <article class="app-card" data-category="productivity" data-keywords="calculator math arithmetic calculations numbers equations operations science">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-productivity">Productivity</div>
+              <div class="app-icon-wrap icon-amber">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Neumorphic Calculator</h3>
+              <p class="app-desc">
+                Sleek arithmetic calculator designed for homework problem-solving with smooth keypad feedback and multi-digit operations.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Arithmetic</span>
+                <span class="tag">Instant Math</span>
+                <span class="tag">Fast Keypad</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/calculator/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Currency Converter -->
+          <article class="app-card" data-category="productivity" data-keywords="currency converter exchange rates finance money forex economics global">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-productivity">Productivity</div>
+              <div class="app-icon-wrap icon-violet">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Currency Converter</h3>
+              <p class="app-desc">
+                Convert between international currencies with live exchange rates, custom unit pricing, and seamless financial calculations.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Global Currencies</span>
+                <span class="tag">Exchange Rates</span>
+                <span class="tag">Finance</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/currency-converter/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Sudoku -->
+          <article class="app-card" data-category="games" data-keywords="sudoku puzzle logic grid numbers math brain training deduction cognitive">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-games">Brain Games</div>
+              <div class="app-icon-wrap icon-rose">
+                <i class="fa-solid fa-table-cells"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Sudoku Puzzle</h3>
+              <p class="app-desc">
+                Exercise logical deduction and pattern recognition with interactive 9x9 Sudoku puzzles featuring mistake tracking and instant reset.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Logic</span>
+                <span class="tag">Number Puzzle</span>
+                <span class="tag">Error Counter</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/sudoku/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. Wordle -->
+          <article class="app-card" data-category="games" data-keywords="wordle word game vocabulary spelling puzzle letters daily challenge 5-letter">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-games">Brain Games</div>
+              <div class="app-icon-wrap icon-emerald">
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Wordle Challenge</h3>
+              <p class="app-desc">
+                Crack the mystery 5-letter word in 6 tries. Color-coded feedback indicates correct letters, wrong placements, and misses.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Vocabulary</span>
+                <span class="tag">Word Puzzle</span>
+                <span class="tag">Daily Mind Game</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/wordle/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 10. Memory Cards -->
+          <article class="app-card" data-category="games" data-keywords="memory cards card flip match pairs concentration visual recall cognitive brain">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-games">Brain Games</div>
+              <div class="app-icon-wrap icon-purple">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Memory Match Cards</h3>
+              <p class="app-desc">
+                Enhance visual memory, cognitive agility, and concentration by uncovering and matching corresponding card pairs.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Visual Recall</span>
+                <span class="tag">Card Flips</span>
+                <span class="tag">Focus</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/memory-cards/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 11. Tic-Tac-Toe -->
+          <article class="app-card" data-category="games" data-keywords="tic tac toe x and o strategy 2 player quick game break classic">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-games">Brain Games</div>
+              <div class="app-icon-wrap icon-teal">
+                <i class="fa-solid fa-xmarks-lines"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Tic-Tac-Toe</h3>
+              <p class="app-desc">
+                Classic two-player grid battle. A fun and quick strategic game ideal for brain breaks between intensive study sessions.
+              </p>
+              <div class="app-tags">
+                <span class="tag">2-Player</span>
+                <span class="tag">Strategy</span>
+                <span class="tag">Quick Play</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/tic-tac-toe/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 12. Word Guess -->
+          <article class="app-card" data-category="games" data-keywords="word guess guessing game hints letters vocabulary deduction anagram hangman">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <div class="app-badge badge-games">Brain Games</div>
+              <div class="app-icon-wrap icon-indigo">
+                <i class="fa-solid fa-font"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="app-title">Word Guessing Game</h3>
+              <p class="app-desc">
+                Unscramble words using contextual hint clues and letter pickers before exhausting your allotted guessing attempts.
+              </p>
+              <div class="app-tags">
+                <span class="tag">Clue Hints</span>
+                <span class="tag">Letter Deduction</span>
+                <span class="tag">Word Master</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="apps/word-guess/index.html" class="app-launch-btn">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- No Results Fallback -->
+        <div id="no-apps-found" class="no-results-box" style="display: none;">
+          <div class="no-results-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3>No Matching Apps Found</h3>
+          <p>Try searching for a different keyword or select another category filter.</p>
+          <button id="reset-filters-btn" class="btn btn-secondary">Reset Search Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Features Section -->
+    <section id="features" class="section features-section">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <span class="section-badge"><i class="fa-solid fa-star"></i> Why ACADEMIX</span>
+          <h2 class="section-title">Engineered for Frictionless Learning</h2>
+          <p class="section-subtitle">
+            Everything students need to study effectively, plan ahead, and exercise their brains without subscriptions or clutter.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <h3>100% Free &amp; Ad-Free</h3>
             <p>
-              Our goal is to build online communities where students can help each other in a secure
-              way. We want to create a website where students can help each other without feeling
-              judged. We chose this topic because we want everyone to feel comfortable asking
-              questions and learning together. Our website is all about supporting each other in
-              learning new things.
+              No paywalls, subscriptions, intrusive banner ads, or tracking cookies. Purely student-first learning with zero interruptions.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+            <h3>Cognitive Sharpening</h3>
+            <p>
+              Hand-picked brain games designed to improve pattern recognition, vocabulary expansion, and analytical thinking between study blocks.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+            <h3>Unified Student Toolkit</h3>
+            <p>
+              Jump effortlessly between your study calendar, to-do list, voice dictation, calculator, and revision flashcards in a single tab.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-universal-access"></i></div>
+            <h3>Accessible &amp; Lightweight</h3>
+            <p>
+              Lightweight vanilla web architecture with responsive design that loads lightning-fast on mobile phones, tablets, and laptops.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <p>
-        <b>Disclaimer:</b>
-        <br />
-        (1) Accessibility of some features may occur some unusual issues. Website images, videos,
-        and display contents on this website are for reference only.
-        <br />
-        (2) Websites' features and specifications (including appearance, color, and size), as well
-        as display contents (such as backgrounds, UI, icons, and videos) may vary on different
-        platform/device.
-        <br />
-        (3) All data on this website are theoretical values from internal testing done by both web
-        designer and web developer under specific conditions.
-        <br />
-        (4) For more details, refer to the website descriptions. Actual data may vary due to
-        differences in products, software versions, application conditions, and environmental
-        factors. All data are subject to actual usage.
-        <br />
-        (5) Due to real-time changes in website batches, and supply factors, ACADEMIX may make
-        real-time adjustments to text descriptions and images on this website to match actual
-        product performance, specifications, indexes, and components. Website information is
-        subject to such changes without notice.
-      </p>
-      <p>
-        <u>Please note:</u>
-      </p>
-      <ul class="notes">
-        <li>Analytics may not always be recorded.</li>
-        <li>The Discord link may not always be accessible, which could affect functionality.</li>
-        <li>Users should utilize features based on their needs.</li>
-        <li>Some features may not function correctly.</li>
-      </ul>
-      <p class="copyright">&copy; 2024 ACADEMIX. All rights reserved.</p>
+    <!-- About Us Section -->
+    <section id="about" class="section about-section">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-left">
+            <span class="section-badge"><i class="fa-solid fa-users"></i> Our Mission</span>
+            <h2 class="about-heading">Transforming the Way Students Learn &amp; Connect</h2>
+            <p class="about-paragraph">
+              Our goal is to build welcoming online student communities where learners can support one another in a safe, judgment-free environment. We believe that every student deserves access to powerful study tools, regardless of background or financial means.
+            </p>
+            <p class="about-paragraph">
+              We chose to build ACADEMIX because asking questions and developing new skills should feel empowering, not intimidating. Whether you are revising for exams with flashcards or unwinding with a logic puzzle, ACADEMIX is here for you.
+            </p>
+
+            <div class="about-cta-box">
+              <a href="https://discord.gg/puexthVMmz" target="_blank" rel="noopener" class="btn btn-discord">
+                <i class="fa-brands fa-discord"></i>
+                <span>Join our Discord Community</span>
+              </a>
+              <span class="community-hint">Get study buddies, suggest features &amp; share feedback!</span>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-lock-open"></i></div>
+              <div class="pillar-content">
+                <h4>Judgment-Free Atmosphere</h4>
+                <p>Learn at your own pace without competition or stress. Every small step forward is a victory.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+              <div class="pillar-content">
+                <h4>Peer-to-Peer Encouragement</h4>
+                <p>Connect with fellow learners, exchange study strategies, and solve complex problems together.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="pillar-content">
+                <h4>Continuous Daily Growth</h4>
+                <p>A little daily progress compounds into transformative long-term academic confidence and mastery.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Invitation Banner -->
+    <section id="community" class="section community-section">
+      <div class="section-container">
+        <div class="community-card">
+          <div class="community-card-glow"></div>
+          <div class="community-content">
+            <div class="community-badge"><i class="fa-brands fa-discord"></i> Student Discord Server</div>
+            <h2>Looking for Study Partners &amp; Real Discussions?</h2>
+            <p>
+              Hop into our official ACADEMIX Discord server! Share notes, challenge fellow learners to brain games, and request new tools for upcoming updates.
+            </p>
+            <a
+              href="https://discord.gg/puexthVMmz"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-discord-large"
+            >
+              <i class="fa-brands fa-discord"></i>
+              <span>Join the Discord Server</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- Col 1: Brand Info -->
+          <div class="footer-col brand-col">
+            <div class="footer-brand">
+              <img src="assets/images/logo.png" alt="" class="footer-logo" />
+              <h3>ACADEMIX</h3>
+            </div>
+            <p class="footer-tagline">
+              Free, open-access e-learning tools, study planners, and brain games for students everywhere.
+            </p>
+            <div class="footer-actions">
+              <button class="footer-replay-btn" id="replay-intro-btn">
+                <i class="fa-solid fa-play"></i> Replay Intro Animation
+              </button>
+            </div>
+          </div>
+
+          <!-- Col 2: Study & Learning -->
+          <div class="footer-col">
+            <h4 class="footer-title">Study &amp; Learning</h4>
+            <ul class="footer-links">
+              <li><a href="apps/quiz/index.html">Quiz Hub</a></li>
+              <li><a href="apps/flashcards/index.html">Study Flashcards</a></li>
+              <li><a href="apps/speech-to-text/index.html">Speech to Text</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Productivity -->
+          <div class="footer-col">
+            <h4 class="footer-title">Productivity &amp; Tools</h4>
+            <ul class="footer-links">
+              <li><a href="apps/todo/index.html">Task &amp; To-Do List</a></li>
+              <li><a href="apps/calendar/index.html">Event Calendar</a></li>
+              <li><a href="apps/calculator/index.html">Calculator</a></li>
+              <li><a href="apps/currency-converter/index.html">Currency Converter</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Brain Games -->
+          <div class="footer-col">
+            <h4 class="footer-title">Brain Games</h4>
+            <ul class="footer-links">
+              <li><a href="apps/sudoku/index.html">Sudoku</a></li>
+              <li><a href="apps/wordle/index.html">Wordle</a></li>
+              <li><a href="apps/memory-cards/index.html">Memory Cards</a></li>
+              <li><a href="apps/tic-tac-toe/index.html">Tic-Tac-Toe</a></li>
+              <li><a href="apps/word-guess/index.html">Word Guessing Game</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Collapsible Disclaimer Panel -->
+        <div class="disclaimer-accordion">
+          <button
+            class="disclaimer-toggle"
+            id="disclaimer-toggle"
+            aria-expanded="false"
+            aria-controls="disclaimer-body"
+          >
+            <span><i class="fa-solid fa-circle-info"></i> Platform Disclaimer &amp; Usage Notes</span>
+            <i class="fa-solid fa-chevron-down toggle-icon" aria-hidden="true"></i>
+          </button>
+          <div class="disclaimer-body" id="disclaimer-body" style="display: none;">
+            <p>
+              <strong>Disclaimer:</strong>
+              <br />
+              (1) Accessibility of some features may vary. Display contents, images, and tools on this website are for educational and reference purposes.
+              <br />
+              (2) Features and appearance may vary depending on device platform, operating system, and browser capabilities.
+              <br />
+              (3) Data and theoretical values are based on internal development testing under standard web conditions.
+              <br />
+              (4) For more details, refer to specific app instructions. Actual calculations and conversion rates may vary due to external API updates and environmental conditions.
+            </p>
+            <ul class="notes-list">
+              <li>Analytics and usage metrics may not always be recorded.</li>
+              <li>External links (including Discord community) are hosted on third-party services.</li>
+              <li>Users are encouraged to utilize tools based on individual academic needs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p class="copyright">&copy; 2026 ACADEMIX. Open Educational Resource for Students. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#home">Back to Top &uarr;</a>
+          </div>
+        </div>
+      </div>
     </footer>
 
+    <!-- Floating Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top of page">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Main JavaScript -->
     <script src="assets/js/main.js"></script>
   </body>
 </html>
