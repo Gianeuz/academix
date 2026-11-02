@@ -10,7 +10,7 @@
 
 ---
 
-## 🌟 Key Highlights & Architecture
+## 🌟 Key Highlights & Architecture 
 
 - **Cinematic Intro Splash Animation**: Features an orbital logo pulse, letter-tracking typography reveal, dynamic progress counter, live status messaging, and keyboard/click skip capabilities.
 - **Interactive Apps Showcase Grid**: Immediate access to all 12 apps directly from the landing page with real-time keyword search and category filtering.
