@@ -10,8 +10,11 @@
   background-color: #4392fe;
   border-radius: 5px;
 }
-::-webkit-scrollbar-thumb :hover {
+
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb :hover {
   background-color: #555;
+}
 }
 
 * {
@@ -58,7 +61,7 @@ body {
   font-size: 35px;
   color: #3d3d3d;
   margin-bottom: 30px;
-  word-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .wrapper label {
   font-size: 12px;
@@ -98,14 +101,18 @@ body {
   position: relative;
   border-radius: 3px;
   border: 1px solid #a8a8a8;
-}
-.fromto .select:hover,
-.fromto .select.active {
+}.fromto .select.active{
   border-color: #4392fe;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fromto .select:hover {
+  border-color: #4392fe;
+}
 }
 .fromto .select i {
   margin-left: 10px;
-  transition: all 0.3s ease;
+  transition: transform 180ms ease;
 }
 .fromto .select.active i {
   transform: rotate(180deg);
@@ -113,18 +120,23 @@ body {
 .fromto .select.active ul {
   max-height: 200px;
   opacity: 1;
+  visibility: visible;
+  transform: scaleY(1);
 }
 /* we will use js to show options on click */
 .fromto .select ul {
   position: absolute;
   top: 40px;
   width: 100%;
-  max-height: 0;
+  max-height: 200px;
   opacity: 0;
   overflow-y: auto;
   background-color: #fff;
   border-radius: 3px;
-  transition: all 0.3s;
+  visibility: hidden;
+  transform: scaleY(0.96);
+  transform-origin: top;
+  transition: transform 180ms ease, opacity 180ms ease, visibility 180ms ease;
   border: 1px solid #a8a8a8;
 }
 .fromto .select ul li {
@@ -135,10 +147,13 @@ body {
   gap: 5px;
   border-bottom: 1px solid #e9e9e9;
   text-transform: capitalize;
-  transition: background 0.3s;
+  transition: background-color 180ms ease;
 }
-.fromto .select ul li:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .fromto .select ul li:hover {
   background-color: #e9e9e9;
+}
 }
 .fromto .select ul li.active {
   color: #fff;
@@ -149,8 +164,11 @@ body {
   margin-top: 30px;
   cursor: pointer;
 }
-.fromto #convert-icon:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .fromto #convert-icon:hover {
   color: #3688fc;
+}
 }
 .convert-btn {
   margin-top: 30px;
@@ -165,8 +183,11 @@ body {
   text-transform: uppercase;
   background-color: #4392fe;
 }
-.convert-btn:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .convert-btn:hover {
   background-color: #3688fc;
+}
 }
 .convert-btn:disabled {
   background-color: #a8a8a8;
@@ -203,4 +224,64 @@ body {
   position: static;
   transform: none;
   margin-top: 20px;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.heading {
+  width: min(400px, 100%);
+  margin: 0 auto 16px;
+  text-align: center;
+  font-size: clamp(1.35rem, 5vw, 1.7rem);
+}
+
+.wrapper {
+  width: min(400px, 100%);
+  max-width: 100%;
+  padding: clamp(18px, 5vw, 28px);
+}
+
+.wrapper .fromto {
+  gap: clamp(6px, 2vw, 12px);
+}
+
+.fromto .select {
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+.fromto .select i {
+  margin-left: 4px;
+}
+
+.fromto .select ul {
+  left: 0;
+  max-width: min(220px, 72vw);
+}
+
+.fromto .select ul li {
+  min-height: 44px;
+}
+
+.convert-btn {
+  min-height: 48px;
+}
+
+@media (max-width: 360px) {
+  body {
+    padding-inline: 10px;
+  }
+
+  .wrapper input {
+    font-size: 22px;
+  }
+
+  .fromto .select {
+    font-size: 11px;
+    gap: 3px;
+  }
 }

@@ -112,3 +112,40 @@ body{
     max-width: 35px;
   }
 }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)) 12px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.wrapper {
+  width: min(440px, 100%);
+  padding: clamp(12px, 4vw, 25px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2.2vw, 10px);
+  width: min(400px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.cards .card {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.card .back-view img {
+  width: min(45px, 70%);
+  max-width: 70%;
+}
+
+@media (max-width: 530px) {
+  .cards {
+    width: 100%;
+  }
+}

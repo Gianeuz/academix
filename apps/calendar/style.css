@@ -90,9 +90,12 @@ body {
 .calendar .month .next {
   cursor: pointer;
 }
-.calendar .month .prev:hover,
-.calendar .month .next:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar .month .prev:hover,
+  .calendar .month .next:hover {
   color: var(--primary-clr);
+}
 }
 .calendar .weekdays {
   width: 100%;
@@ -145,9 +148,11 @@ body {
   border-bottom: 2px solid #f5f5f5;
 }
 
-.calendar .days .day:not(.prev-date, .next-date):hover {
+@media (hover: hover) and (pointer: fine) {
+  .calendar .days .day:not(.prev-date, .next-date):hover {
   color: #fff;
   background-color: var(--primary-clr);
+}
 }
 .calendar .days .prev-date,
 .calendar .days .next-date {
@@ -185,8 +190,11 @@ body {
   transform: translateX(-50%);
   background-color: var(--primary-clr);
 }
-.calendar .days .day:hover.event::after {
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar .days .day:hover.event::after {
   background-color: #fff;
+}
 }
 .calendar .days .active.event::after {
   background-color: #fff;
@@ -231,9 +239,12 @@ body {
   cursor: pointer;
   color: var(--primary-clr);
 }
-.calendar .goto-today button:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar .goto-today button:hover {
   color: #fff;
   background-color: var(--primary-clr);
+}
 }
 .calendar .goto-today .goto button {
   border: none;
@@ -293,30 +304,41 @@ body {
   color: #fff;
   background: linear-gradient(90deg, #3f4458, transparent);
   cursor: pointer;
+  min-width: 0;
 }
 /* even event */
 .events .event:nth-child(even) {
   background: transparent;
 }
-.events .event:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .events .event:hover {
   background: linear-gradient(90deg, var(--primary-clr), transparent);
+}
 }
 .events .event .title {
   display: flex;
   align-items: center;
   pointer-events: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .events .event .title .event-title {
   font-size: 1rem;
   font-weight: 400;
-  margin-left: 20px;
+  min-width: 0;
+  margin-left: 12px;
+  overflow-wrap: anywhere;
 }
 .events .event i {
   color: var(--primary-clr);
   font-size: 0.5rem;
 }
-.events .event:hover i {
+
+@media (hover: hover) and (pointer: fine) {
+  .events .event:hover i {
   color: #fff;
+}
 }
 .events .event .event-time {
   font-size: 0.8rem;
@@ -325,8 +347,11 @@ body {
   margin-left: 15px;
   pointer-events: none;
 }
-.events .event:hover .event-time {
+
+@media (hover: hover) and (pointer: fine) {
+  .events .event:hover .event-time {
   color: #fff;
+}
 }
 /* add tick in event after */
 .events .event::after {
@@ -343,8 +368,11 @@ body {
   color: var(--primary-clr);
   transform: translateY(-50%);
 }
-.events .event:hover::after {
+
+@media (hover: hover) and (pointer: fine) {
+  .events .event:hover::after {
   display: flex;
+}
 }
 .add-event {
   position: absolute;
@@ -363,8 +391,11 @@ body {
   background-color: transparent;
   cursor: pointer;
 }
-.add-event:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .add-event:hover {
   opacity: 1;
+}
 }
 .add-event i {
   pointer-events: none;
@@ -390,6 +421,7 @@ body {
   background-color: #fff;
   transform: translateX(-50%);
   transition: max-height 0.5s ease;
+  overscroll-behavior: contain;
 }
 .add-event-wrapper.active {
   max-height: 300px;
@@ -408,8 +440,11 @@ body {
   font-size: 1.5rem;
   cursor: pointer;
 }
-.add-event-header .close:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .add-event-header .close:hover {
   color: var(--primary-clr);
+}
 }
 .add-event-header .title {
   font-size: 1.2rem;
@@ -441,6 +476,7 @@ body {
   font-size: 1rem;
   font-weight: 400;
   color: #373c4f;
+  min-width: 0;
 }
 .add-event-body .add-event-input input::placeholder {
   color: #a5a5a5;
@@ -470,9 +506,12 @@ body {
   padding: 5px 10px;
   border: 1px solid var(--primary-clr);
 }
-.add-event-footer .add-event-btn:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .add-event-footer .add-event-btn:hover {
   background-color: transparent;
   color: var(--primary-clr);
+}
 }
 
 /* media queries */
@@ -553,6 +592,195 @@ body {
   text-decoration: none;
   font-weight: 600;
 }
-.credits a:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .credits a:hover {
   text-decoration: underline;
+}
+}
+
+/* Keep the calendar grid and event controls inside the viewport. */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.container {
+  width: min(1200px, 100%);
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.calendar {
+  min-width: 0;
+  height: auto;
+}
+
+.calendar .month {
+  padding-inline: clamp(12px, 4vw, 50px);
+}
+
+.calendar .days .day {
+  min-width: 0;
+}
+
+.events {
+  min-height: 160px;
+  max-height: min(600px, 55dvh);
+}
+
+@media (max-width: 1000px) {
+  body {
+    display: block;
+    padding: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    width: min(760px, 100%);
+    min-height: 0;
+  }
+
+  .container .left,
+  .container .right {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 12px 0;
+  }
+
+  .calendar .month {
+    height: 86px;
+  }
+
+  .calendar .weekdays {
+    height: 48px;
+  }
+
+  .calendar .days .day {
+    height: clamp(44px, 8vw, 72px);
+  }
+
+  .right .today-date {
+    height: auto;
+    min-height: 50px;
+    margin-top: 12px;
+    padding: 0 20px;
+  }
+
+  .events {
+    height: auto;
+    max-height: min(360px, 45dvh);
+    padding: 0 4px 92px;
+  }
+
+  .add-event {
+    position: fixed;
+    z-index: 20;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
+
+  .add-event-wrapper {
+    position: fixed;
+    z-index: 19;
+    left: 50%;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: min(480px, calc(100% - 24px));
+    max-height: 0;
+  }
+
+  .add-event-wrapper.active {
+    max-height: min(420px, calc(100dvh - 140px));
+    overflow-y: auto;
+  }
+
+  .credits {
+    position: static;
+  }
+}
+
+@media (max-width: 500px) {
+  body {
+    padding-inline: 8px;
+  }
+
+  .container .left,
+  .container .right {
+    padding-inline: 4px;
+  }
+
+  .calendar .month {
+    height: 70px;
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+
+  .calendar .weekdays {
+    height: 42px;
+    padding-inline: 4px;
+    font-size: 0.78rem;
+  }
+
+  .calendar .days {
+    padding-inline: 4px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+  }
+
+  .calendar .days .day {
+    height: clamp(40px, 11vw, 48px);
+  }
+
+  .calendar .days .day.active,
+  .calendar .days .day.today {
+    font-size: 1.1rem;
+  }
+
+  .calendar .goto-today {
+    height: auto;
+    min-height: 48px;
+    padding-inline: 8px;
+    margin-bottom: 12px;
+  }
+
+  .calendar .goto-today .goto input {
+    width: 92px;
+    padding-inline: 8px;
+  }
+
+  .calendar .goto-today button {
+    min-height: 44px;
+  }
+
+  .right .today-date {
+    padding-inline: 12px;
+  }
+
+  .right .today-date .event-day {
+    font-size: 1.5rem;
+  }
+
+  .right .today-date .event-date {
+    font-size: 0.9rem;
+  }
+
+  .events .event {
+    width: 100%;
+    padding-left: 34px;
+    padding-right: 12px;
+  }
+
+  .add-event-body {
+    padding: 12px;
+  }
+}
+
+@media (hover: none) {
+  .events .event::after {
+    display: flex;
+    opacity: 0.12;
+  }
 }

@@ -91,8 +91,72 @@ body {
 @media screen and (max-width: 700px) {
   .wrapper {
     flex-direction: column;
-    transform: translateX(-50%);
+    transform: none;
+    position: relative;
+    width: min(100%, 340px);
     left: 50%;
-    top: 0.5em;
+    top: auto;
+    margin: 72px auto 24px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  padding: 0 12px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.wrapper {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: min(100%, 640px);
+  margin: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)) auto 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.container,
+.rules {
+  width: min(18.75em, 100%);
+  min-width: 0;
+  height: auto;
+  min-height: 22.5em;
+}
+
+.input-group {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2em;
+}
+
+.input-box {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  height: auto;
+  font-size: clamp(1.25rem, 8vw, 2rem);
+}
+
+.win-screen button {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .wrapper {
+    width: min(100%, 340px);
+    margin-top: max(72px, calc(env(safe-area-inset-top, 0px) + 64px));
+  }
+
+  .container,
+  .rules {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .rules {
+    min-height: 120px;
   }
 }

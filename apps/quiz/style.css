@@ -78,7 +78,7 @@ select {
   border-radius: 30px;
   overflow: hidden;
   background: linear-gradient(to right,  #E5DBD9, #EB96AA);
-  transition: 1s linear;
+  transition: width 1s linear;
 }
 .timer .progress .progress-text {
   position: absolute;
@@ -119,7 +119,7 @@ select {
   justify-content: space-between;
   margin-bottom: 20px;
   cursor: pointer;
-  transition: 0.3s linear;
+  transition: background-color 0.3s linear, border-color 0.3s linear, color 0.3s linear;
 }
 .answer .checkbox {
   width: 20px;
@@ -129,18 +129,23 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .answer .checkbox i {
   color: #fff;
   font-size: 10px;
   opacity: 0;
-  transition: all 0.3s;
-}
-.answer:hover:not(.checked) .checkbox,
-.answer.selected .checkbox {
+  transition: opacity 0.3s ease, color 0.3s ease;
+}.answer.selected .checkbox{
   background-color: #2f7765;
   border-color: #364e44;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .answer:hover:not(.checked) .checkbox {
+  background-color: #2f7765;
+  border-color: #364e44;
+}
 }
 .answer.selected .checkbox i {
   opacity: 1;
@@ -165,10 +170,13 @@ select {
   font-size: 18px;
   font-weight: 500;
   cursor: pointer;
-  transition: 0.3s linear;
+  transition: background-color 0.3s linear;
 }
-.btn:hover {
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
   background: #1c756e;
+}
 }
 .btn:disabled {
   background: #75b5b8;
@@ -205,4 +213,40 @@ select {
   font-size: 14px;
   margin-bottom: 12px;
   text-align: center;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.container {
+  width: min(100%, 400px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 30px);
+}
+
+.heading {
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  margin-bottom: clamp(24px, 7vw, 50px);
+}
+
+.answer-wrapper .answer {
+  min-height: 56px;
+  height: auto;
+  padding: 14px 16px;
+}
+
+.btn {
+  min-height: 52px;
+}
+
+.question-wrapper,
+.answer-wrapper {
+  min-width: 0;
+}
+
+.question-wrapper .question {
+  overflow-wrap: anywhere;
 }
