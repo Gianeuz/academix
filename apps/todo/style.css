@@ -41,7 +41,7 @@ body {
 .wrapper .screen {
     min-width: 100%;
     flex: 1;
-    transition: all 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .screen-backdrop {
@@ -54,7 +54,7 @@ body {
     border-radius: 0 0 50% 50%;
     background-color: #218B82;
     z-index: -1;
-    transition: all 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .wrapper.show-category .home-screen {
@@ -74,7 +74,8 @@ body {
 }
 
 .menu-btn {
-    width: 2rem;
+    width: 44px;
+    min-height: 44px;
     cursor: pointer;
     color: #ffffff;
 }
@@ -137,13 +138,15 @@ body {
     display: flex;
     justify-content: space-between;
     box-shadow: 0 10px 20px 5px #00000023;
-    transition: all 0.3s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 
 }
 
-.category:hover {
+@media (hover: hover) and (pointer: fine) {
+  .category:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px 5px #00000040;
+}
 }
 
 .category .left {
@@ -169,22 +172,27 @@ body {
 .category .options {
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-.category:hover .options {
+@media (hover: hover) and (pointer: fine) {
+  .category:hover .options {
     opacity: 1;
     visibility: visible;
 }
+}
 
 .category .toggle-btn {
-    width: 2rem;
+    width: 44px;
+    min-height: 44px;
     cursor: pointer;
     opacity: 0.6;
 }
 
-.category .toggle-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .category .toggle-btn:hover {
     opacity: 1;
+}
 }
 
 
@@ -196,7 +204,8 @@ body {
 }
 
 .category-screen .head-wrapper svg {
-    width: 2rem;
+    width: 44px;
+    min-height: 44px;
     cursor: pointer;
     color: #fff;
 }
@@ -270,11 +279,13 @@ body {
     width: 1rem;
     color: #2e2e2e;
     opacity: 0;
-    transition: all 0.3s;
+    transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.task:hover .checkmark svg {
+@media (hover: hover) and (pointer: fine) {
+  .task:hover .checkmark svg {
     opacity: 1;
+}
 }
 
 .task .checkmark svg path {
@@ -305,17 +316,21 @@ body {
     background-color: rgba(0, 0, 0, 0.031);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s;
+    transition: opacity 0.2s ease, visibility 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.task-wrapper:hover .delete {
+@media (hover: hover) and (pointer: fine) {
+  .task-wrapper:hover .delete {
     opacity: 1;
     visibility: visible;
 }
+}
 
-.task-wrapper .delete:hover {
+@media (hover: hover) and (pointer: fine) {
+  .task-wrapper .delete:hover {
     color: red;
     background-color: rgba(0, 0, 0, 0.1);
+}
 }
 
 .no-tasks {
@@ -337,17 +352,19 @@ body {
     align-items: center;
     justify-content: center;
     background-color: #218B82;
-    transition: all 0.3s;
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.add-task-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .add-task-btn:hover {
     transform: scale(1.1);
+}
 }
 
 .add-task-btn.active {
     z-index: 1;
-    bottom: 20rem;
-    transform: rotate(45deg);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(-20rem) rotate(45deg);
 }
 
 .add-task-btn svg {
@@ -357,15 +374,18 @@ body {
 
 .add-task {
     position: absolute;
-    bottom: -100%;
+    bottom: 0;
     left: 0;
     width: 100%;
     padding: 20px 30px;
-    transition: all 0.3s;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
 }
 
 .add-task.active {
-    bottom: 0;
+    transform: translateY(0);
+    visibility: visible;
 }
 
 .add-task .heading {
@@ -416,7 +436,7 @@ body {
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    transition: all 0.3s;
+    transition: background-color 0.3s ease, color 0.3s ease;
     z-index: 1;
 }
 
@@ -446,10 +466,141 @@ button.add-btn {
     background-color: #00000023;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .black-backdrop.active {
     opacity: 1;
     visibility: visible;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.home-link {
+    right: calc(env(safe-area-inset-right, 0px) + 12px);
+    left: auto;
+}
+
+.wrapper {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 520px;
+    padding-top: max(30px, calc(env(safe-area-inset-top, 0px) + 24px));
+}
+
+.wrapper .screen {
+    min-width: 100%;
+    min-height: 0;
+    flex-shrink: 0;
+}
+
+.categories-wrapper,
+.tasks-wrapper {
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+.task-wrapper {
+    gap: 10px;
+    min-width: 0;
+}
+
+.task {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+}
+
+.task p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-wrapper .delete {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+}
+
+.add-task-btn {
+    width: 52px;
+    height: 52px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.add-task {
+    padding: 20px max(20px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+}
+
+.btns button {
+    min-height: 44px;
+}
+
+@media (max-width: 767px) {
+    .wrapper {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .head-wrapper,
+    .categories-wrapper,
+    .tasks-wrapper,
+    .category-details {
+        padding-inline: clamp(16px, 6vw, 30px);
+    }
+
+    .category {
+        gap: 12px;
+        padding: 16px 12px;
+    }
+
+    .category .left {
+        min-width: 0;
+        gap: 12px;
+    }
+
+    .category .content h1 {
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .category .options {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .category-details {
+        gap: 12px;
+        margin-top: 5rem;
+    }
+
+    .task-wrapper .delete {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media (max-height: 620px) {
+    .wrapper {
+        min-height: 480px;
+    }
+
+    .welcome {
+        margin-top: 10px;
+    }
+
+    .categories-wrapper {
+        height: calc(100% - 7rem);
+    }
+}
+
+@media (hover: none) {
+    .task-wrapper .delete {
+        opacity: 1;
+        visibility: visible;
+    }
 }
