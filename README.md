@@ -12,7 +12,7 @@
 
 ## 🌟 Key Highlights & Architecture 
 
-- **Cinematic Intro Splash Animation**: Features and an orbital logo pulse, letter-tracking typography reveal, dynamic progress counter, live status messaging, and keyboard/click skip capabilities.
+- **Cinematic Intro Splash Animation**: Features and orbital logo pulse, letter-tracking typography reveal, dynamic progress counter, live status messaging, and keyboard/click skip capabilities.
 - **Interactive Apps Showcase Grid**: Immediate access to all 12 apps directly from the landing page with real-time keyword search and category filtering.
 - **Modern Glassmorphic Dark UI**: Curated color palette (Cosmic Deep `#0a0f1d`, Emerald `#30dd8a`, Cyan `#0dabb9`, Indigo `#6366f1`) with ambient drifting glowing orbs and smooth CSS transitions.
 - **Accessible & Zero Bloat**: Built purely with Vanilla Web Standards (HTML5, CSS3, JavaScript) — no heavy dependencies, no build steps required, and lightning-fast load times.
